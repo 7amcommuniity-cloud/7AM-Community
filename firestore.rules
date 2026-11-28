@@ -180,5 +180,13 @@ service cloud.firestore {
       
       allow list: if true;
     }
+
+    // --- 7AM Pickle & Matcha Registrations ---
+    match /event_pickle_and_matcha/{registrationId} {
+      allow create: if isValidId(registrationId)
+        && isValidNewRegistration(incoming());
+      
+      allow list: if true;
+    }
   }
 }

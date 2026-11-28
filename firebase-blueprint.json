@@ -98,6 +98,10 @@
     "/event_pausa_love_on_the_run/{registrationId}": {
       "schema": "Registration",
       "description": "New collection for 7AM X PAUSA LOVE ON THE RUN event registrations"
+    },
+    "/event_pickle_and_matcha/{registrationId}": {
+      "schema": "Registration",
+      "description": "New collection for 7AM Pickle & Matcha event registrations"
     }
   }
 }
