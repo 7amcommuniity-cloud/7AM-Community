@@ -128,6 +128,7 @@ interface Event {
   difficulty: "Beginner" | "Intermediate" | "Advanced";
   status?: EventStatus;
   price?: number;
+  earlyBirdNote?: string;
 }
 
 interface BlogPost {
@@ -149,7 +150,8 @@ const EVENTS: Event[] = [
     description: 'Lace up for 7AM Pickle & Matcha at Powerplay Park, Pimple Nilakh. Wake up, fuel your Sunday with dynamic miles, pickleball energy, and matcha vibes with the community.',
     difficulty: 'Intermediate',
     status: 'open',
-    price: 499
+    price: 399,
+    earlyBirdNote: 'Early Bird ₹399 · Till 3 Dec Only'
   },
   {
     id: '12',
@@ -578,8 +580,13 @@ const SignupModal = ({ isOpen, onClose, selectedEvent }: { isOpen: boolean, onCl
                   <div className="bg-brand-yellow/10 border border-brand-yellow/30 py-2 md:py-3 px-4 md:px-6 rounded-xl inline-block">
                     <span className="text-white/60 uppercase tracking-widest text-[9px] md:text-xs font-bold mr-2">Registration Fee:</span>
                     <span className="text-2xl md:text-3xl font-black text-brand-yellow">
-                      ₹{currentEvent?.price ? currentEvent.price : ['7AM X BLUE TOKAI THE BLUE RUN', '7AM X STARBUCKS GRANDE RUN', '7AM X MURPHIES SUNDAY RESET', '7AM X SORA SUNRISE RUN', '7AM X KIOSK KAFFEE RYTHM & RUN'].includes(formData.event) ? '399' : formData.event === '7AM X SANTE FIFA RUN' ? '449' : ['7AM Pickle & Matcha', '7AM X PAUSA LOVE ON THE RUN', '7AM X HIGH SPIRITS', '7AM X CARI BOLLYWOOD RUN', 'THE GRANDE RUN - PAVILLION EDITION', '7AM X THE GRANDE RUN - PAVILLION EDITION'].includes(formData.event) ? '499' : '299'}
+                      ₹{currentEvent?.price ? currentEvent.price : ['7AM Pickle & Matcha', '7AM X BLUE TOKAI THE BLUE RUN', '7AM X STARBUCKS GRANDE RUN', '7AM X MURPHIES SUNDAY RESET', '7AM X SORA SUNRISE RUN', '7AM X KIOSK KAFFEE RYTHM & RUN'].includes(formData.event) ? '399' : formData.event === '7AM X SANTE FIFA RUN' ? '449' : ['7AM X PAUSA LOVE ON THE RUN', '7AM X HIGH SPIRITS', '7AM X CARI BOLLYWOOD RUN', 'THE GRANDE RUN - PAVILLION EDITION', '7AM X THE GRANDE RUN - PAVILLION EDITION'].includes(formData.event) ? '499' : '299'}
                     </span>
+                    {currentEvent?.earlyBirdNote && (
+                      <div className="text-[10px] md:text-xs uppercase tracking-widest text-brand-yellow/90 font-black mt-1">
+                        {currentEvent.earlyBirdNote}
+                      </div>
+                    )}
                   </div>
                 </div>
                 
@@ -744,9 +751,13 @@ const SignupModal = ({ isOpen, onClose, selectedEvent }: { isOpen: boolean, onCl
                         <p className="text-red-500 text-[10px] uppercase font-black tracking-widest mt-2 animate-pulse">
                           REGISTRATION CLOSED FOR THIS EVENT
                         </p>
-                      ) : isSoon && (
+                      ) : isSoon ? (
                         <p className="text-brand-yellow/50 text-[10px] uppercase font-black tracking-widest mt-2">
                           REGISTRATIONS OPENING SOON
+                        </p>
+                      ) : currentEvent?.earlyBirdNote && (
+                        <p className="text-brand-yellow text-[10px] uppercase font-black tracking-widest mt-2">
+                          {currentEvent.earlyBirdNote}
                         </p>
                       )}
                     </div>
@@ -1199,6 +1210,11 @@ export default function App() {
                       {nextRun.title} · {nextRun.date}<br/>
                       {nextRun.time} · {nextRun.location}<br/>
                       Pune
+                      {nextRun.earlyBirdNote && (
+                        <span className="block text-brand-yellow font-bold tracking-wider mt-1">
+                          {nextRun.earlyBirdNote}
+                        </span>
+                      )}
                     </>
                   )}
                 </p>
@@ -1353,6 +1369,12 @@ export default function App() {
                   <div className="text-[10px] text-red-500 font-extrabold uppercase tracking-[0.2em] flex items-center gap-1.5 justify-center">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                     Registration Closed
+                  </div>
+                )}
+                {event.status === 'open' && event.earlyBirdNote && (
+                  <div className="text-[10px] text-brand-yellow font-extrabold uppercase tracking-[0.18em] flex items-center gap-1.5 justify-center bg-brand-yellow/10 border border-brand-yellow/30 py-2 px-3">
+                    <Zap size={12} className="shrink-0" />
+                    {event.earlyBirdNote}
                   </div>
                 )}
                 <button 
