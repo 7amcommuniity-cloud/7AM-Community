@@ -151,7 +151,7 @@ const EVENTS: Event[] = [
     difficulty: 'Intermediate',
     status: 'open',
     price: 399,
-    earlyBirdNote: 'Early Bird ₹399 · Till 3 Dec Only'
+    earlyBirdNote: 'Early Bird ₹399 · Till 5 Dec Only'
   },
   {
     id: '12',
