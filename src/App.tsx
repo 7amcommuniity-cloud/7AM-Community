@@ -149,7 +149,7 @@ const EVENTS: Event[] = [
     time: '7:00 AM',
     description: 'Lace up for 7AM Pickle & Matcha at Powerplay Park, Pimple Nilakh. Wake up, fuel your Sunday with dynamic miles, pickleball energy, and matcha vibes with the community.',
     difficulty: 'Intermediate',
-    status: 'open',
+    status: 'closed',
     price: 399,
     earlyBirdNote: 'Early Bird ₹399 · Till 5 Dec Only'
   },
